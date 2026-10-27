@@ -14,7 +14,7 @@
 - Keep all demo personal information on-device. Never introduce fake login/admin roles.
 - Retain the responsive ivory/gold design, navy SJ branding and original peacock-green
   imagery. GRT and Tanishq informed research; do not copy their brand assets or claims.
-- Rates are automatic Hyderabad market references from BankBazaar, not shop prices.
+- Rates are automatic Hyderabad market references from Groww, not shop prices.
   Preserve source dates, IST checked time, outage labels and the five-minute cache.
 - Edit public/ and worker/, then npm run build; dist/ is the generated Worker artifact.
 - Publish previews privately through the stored Sites identity unless instructed otherwise.

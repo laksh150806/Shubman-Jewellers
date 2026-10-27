@@ -1,7 +1,47 @@
-export const SOURCES = {gold:'https://www.bankbazaar.com/gold-rate-hyderabad.html',silver:'https://www.bankbazaar.com/silver-rate-hyderabad.html'};
-const clean=s=>s.replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ').trim();
-function dateOf(html,now){const m=html.match(/Updated On\s*-\s*(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})/);if(!m)throw Error('Missing source date');const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const month=months.indexOf(m[2]);if(month<0)throw Error('Unknown source month');const iso=`${m[3]}-${String(month+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;const time=Date.parse(iso+'T00:00:00+05:30');const end=time+86400000;if(!Number.isFinite(time)||new Date(time+19800000).toISOString().slice(0,10)!==iso||time>now||now-end>7*86400000)throw Error('Invalid or outdated source date');return iso}
-function rowsFor(html,heading){const headings=[...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)];const h=headings.find(m=>clean(m[1])===heading);if(!h)throw Error('Missing Hyderabad rate table');const rest=html.slice(h.index+h[0].length);const start=rest.indexOf('<table');const nextHeading=rest.indexOf('<h2');const table=rest.match(/^[\s\S]*?<table\b[^>]*>([\s\S]*?)<\/table>/);if(!table||start>1000||start<0||(nextHeading>=0&&nextHeading<start))throw Error('Missing rate table');const rows=[...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map(c=>clean(c[1])));if(rows[0]?.join('|')!=='Gram|Today|Yesterday|Price Change')throw Error('Rate columns changed');return rows.slice(1)}
-function value(cell){if(!/^₹\s*[\d,]+(?:\.\d{1,2})?$/.test(cell||''))throw Error('Invalid rate');return Number(cell.replace(/[₹,\s]/g,''))}
-function price(rows,min,max){const one=rows.find(r=>/^1 gram$/i.test(r[0]));if(!one||one.length!==4)throw Error('Missing one gram rate');const rate=value(one[1]);if(rate<min||rate>max)throw Error('Rate out of range');let checks=0;for(const row of rows){const m=row[0].match(/^(\d+) (grams?|kg)$/i);if(!m)throw Error('Unknown weight unit');const grams=Number(m[1])*(m[2].toLowerCase()==='kg'?1000:1);if(grams>1){if(Math.abs(value(row[1])-rate*grams)>Math.max(1,grams*.01))throw Error('Rate unit mismatch');checks++}}if(!checks)throw Error('Missing weight cross-check');return rate}
-export function parseRates(gold,silver,now=Date.now()){if(!/<h1[^>]*>[^<]*Hyderabad/i.test(gold)||!/<h1[^>]*>[^<]*Hyderabad/i.test(silver))throw Error('Source city changed');const goldDate=dateOf(gold,now),silverDate=dateOf(silver,now);const gold22=price(rowsFor(gold,'22 Carat Gold Rate in Hyderabad (Today & Yesterday)'),3000,100000);const gold18=price(rowsFor(gold,'18 Carat Gold Rate in Hyderabad (Today & Yesterday)'),2000,90000);const silverRate=price(rowsFor(silver,'Silver Rate in Hyderabad (Today & Yesterday)'),20,10000);if(gold18>=gold22)throw Error('Gold purity ordering changed');return {city:'Hyderabad',currency:'INR',unit:'gram',rates:{gold22,gold18,silver:silverRate},sourceDates:{gold:goldDate,silver:silverDate},source:{name:'BankBazaar',...SOURCES},checkedAt:new Date(now).toISOString()}}
+export const SOURCES = {
+  gold: 'https://groww.in/gold-rates/gold-rate-today-in-hyderabad',
+  silver: 'https://groww.in/silver-rates/silver-rates-in-hyderabad'
+};
+const clean = s => s.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim();
+function sourceDate(iso, now) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) throw Error('Missing source date');
+  const time = Date.parse(iso + 'T00:00:00+05:30');
+  if (!Number.isFinite(time) || new Date(time + 19800000).toISOString().slice(0, 10) !== iso || time > now || now - time - 86400000 > 7 * 86400000) throw Error('Invalid or outdated source date');
+  return iso;
+}
+function pageData(html) {
+  if (!/<h1[^>]*>[^<]*Hyderabad/i.test(html)) throw Error('Source city changed');
+  const match = html.match(/<script\b[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!match) throw Error('Missing source data');
+  return JSON.parse(match[1]).props?.pageProps;
+}
+function checkTable(html, headers, expected) {
+  const table = html.match(/<table\b[^>]*>([\s\S]*?)<\/table>/);
+  if (!table) throw Error('Missing rate table');
+  const rows = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map(c => clean(c[1])));
+  if (rows.shift()?.join('|').toLowerCase() !== headers) throw Error('Rate columns changed');
+  let one = false, larger = false;
+  for (const row of rows) {
+    const weight = row[0]?.match(/^(\d+) (Gram|Kg)(?:\(1 Tola\))?$/i);
+    if (!weight || row.length !== expected.length + 1) throw Error('Unknown rate unit');
+    const grams = Number(weight[1]) * (weight[2].toLowerCase() === 'kg' ? 1000 : 1);
+    if (grams === 1) one = true;
+    if (grams > 1) larger = true;
+    expected.forEach((rate, i) => {
+      const amount = row[i + 1].match(/^₹\s*([\d,]+(?:\.\d{1,2})?)(?:\s|$)/);
+      if (!amount || Math.abs(Number(amount[1].replaceAll(',', '')) - rate * grams) > Math.max(1, grams * .01)) throw Error('Rate unit mismatch');
+    });
+  }
+  if (!one || !larger) throw Error('Missing one gram or weight cross-check');
+}
+export function parseRates(gold, silver, now = Date.now()) {
+  const goldData = pageData(gold)?.goldRateData?.physicalGoldRate?.hyderabad;
+  const silverData = pageData(silver);
+  if (goldData?.priceLocation !== 'Hyderabad' || goldData?.searchId !== 'gold-rate-today-in-hyderabad' || silverData?.currentLocation?.city !== 'Hyderabad' || silverData?.currentLocation?.slug !== 'hyderabad') throw Error('Source city changed');
+  const sourceDates = {gold: sourceDate(goldData.date, now), silver: sourceDate(silverData.snapshotDate, now)};
+  const gold24 = goldData.price?.TWENTY_FOUR, gold22 = goldData.price?.TWENTY_TWO, gold18 = goldData.price?.EIGHTEEN, silverRate = silverData.currentLocation.todayPrice;
+  if (![[gold24,3000,110000],[gold22,3000,100000],[gold18,2000,90000],[silverRate,20,10000]].every(([value,min,max]) => typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max) || gold18 >= gold22 || gold22 >= gold24) throw Error('Rate out of range or purity ordering changed');
+  checkTable(gold, 'gram|24k|22k|18k', [gold24,gold22,gold18]);
+  checkTable(silver, 'gram|silver', [silverRate]);
+  return {city:'Hyderabad',currency:'INR',unit:'gram',rates:{gold22,gold18,silver:silverRate},sourceDates,source:{name:'Groww',...SOURCES},checkedAt:new Date(now).toISOString()};
+}

@@ -51,10 +51,10 @@ Call to confirm hours.
 
 ## Automatic market references
 
-`GET /api/rates` checks BankBazaar's public Hyderabad gold and silver pages:
-https://www.bankbazaar.com/gold-rate-hyderabad.html and
-https://www.bankbazaar.com/silver-rate-hyderabad.html.
-The server validates city, source dates, Today column, one-gram units and larger-weight
+`GET /api/rates` checks Groww's public Hyderabad gold and silver pages:
+https://groww.in/gold-rates/gold-rate-today-in-hyderabad and
+https://groww.in/silver-rates/silver-rates-in-hyderabad.
+The server validates Hyderabad page data, source dates, purity columns, one-gram units and larger-weight
 cross-checks. It takes 22K and 18K directly from their tables; it does not derive purity
 prices or use the shop's dated social post. Silver is not a 925-jewellery price.
 

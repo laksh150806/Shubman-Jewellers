@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {parseRates} from '../worker/rate-parser.js';
 
 const now=Date.parse('2026-10-27T12:00:00Z');
-const table=(heading,rate)=>`<h2>${heading}</h2><table><tr><th>Gram</th><th>Today</th><th>Yesterday</th><th>Price Change</th></tr>${[1,8,10].map(g=>`<tr><td>${g} ${g===1?'gram':'grams'}</td><td>₹${(g*rate).toLocaleString('en-IN')}</td><td>₹${g*(rate-10)}</td><td>+₹10</td></tr>`).join('')}</table>`;
-const fixtures=(date='27 Oct 2026',city='Hyderabad')=>({
- gold:`<h1>Gold Rate in ${city}</h1>Updated On - ${date}${table('22 Carat Gold Rate in Hyderabad (Today &amp; Yesterday)',13000)}${table('18 Carat Gold Rate in Hyderabad (Today &amp; Yesterday)',10600)}`,
- silver:`<h1>Silver Rate in ${city}</h1>Updated On - ${date}${table('Silver Rate in Hyderabad (Today &amp; Yesterday)',200)}`
+const table=(headers,rates)=>`<table><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr>${[1,8,10].map(g=>`<tr><td>${g} Gram</td>${rates.map(rate=>`<td>₹${(g*rate).toLocaleString('en-IN')} (0.1%)</td>`).join('')}</tr>`).join('')}</table>`;
+const page=(metal,data,headers,rates,city)=>`<h1>${metal} Rate in ${city}</h1>${table(headers,rates)}<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({props:{pageProps:data}})}</script>`;
+const fixtures=(date='2026-10-27',city='Hyderabad')=>({
+ gold:page('Gold',{goldRateData:{physicalGoldRate:{hyderabad:{priceLocation:city,searchId:'gold-rate-today-in-hyderabad',date,price:{TWENTY_FOUR:14200,TWENTY_TWO:13000,EIGHTEEN:10600}}}}},['Gram','24k','22k','18k'],[14200,13000,10600],city),
+ silver:page('Silver',{snapshotDate:date,currentLocation:{city,slug:'hyderabad',todayPrice:200}},['Gram','Silver'],[200],city)
 });
 test('reads today’s one-gram prices independently for both purities and silver',()=>{
  const {gold,silver}=fixtures();const result=parseRates(gold,silver,now);
@@ -14,23 +15,23 @@ test('reads today’s one-gram prices independently for both purities and silver
  assert.deepEqual(result.sourceDates,{gold:'2026-10-27',silver:'2026-10-27'});
  assert.equal(result.checkedAt,'2026-10-27T12:00:00.000Z');
 });
-test('rejects another city or a reordered today/yesterday column',()=>{
+test('rejects another city or reordered purity columns',()=>{
  const {gold,silver}=fixtures();
  assert.throws(()=>parseRates(gold.replace('Gold Rate in Hyderabad','Gold Rate in Chennai'),silver,now),/city/);
- assert.throws(()=>parseRates(gold.replace('<th>Today</th><th>Yesterday</th>','<th>Yesterday</th><th>Today</th>'),silver,now),/columns/);
+ assert.throws(()=>parseRates(gold.replace('<th>22k</th><th>18k</th>','<th>18k</th><th>22k</th>'),silver,now),/columns/);
 });
 test('rejects weight mismatches and missing metal tables',()=>{
  const {gold,silver}=fixtures();
  assert.throws(()=>parseRates(gold.replace('₹1,04,000','₹1,040'),silver,now),/unit mismatch/);
- assert.throws(()=>parseRates(gold.replace('18 Carat Gold Rate','24 Carat Gold Rate'),silver,now),/Missing/);
+ assert.throws(()=>parseRates(gold.replace('__NEXT_DATA__','missing'),silver,now),/Missing/);
 });
 test('rejects invalid, future and excessively old source dates',()=>{
- for(const date of ['31 Feb 2026','28 Oct 2026','01 Oct 2026']){
+ for(const date of ['2026-02-31','2026-10-28','2026-10-01']){
   const {gold,silver}=fixtures(date);assert.throws(()=>parseRates(gold,silver,now),/date/);
  }
 });
 test('retains separate publication dates across the IST date boundary',()=>{
- const today=fixtures(),previous=fixtures('26 Oct 2026');
+ const today=fixtures(),previous=fixtures('2026-10-26');
  assert.deepEqual(parseRates(today.gold,previous.silver,Date.parse('2026-10-26T19:00:00Z')).sourceDates,{gold:'2026-10-27',silver:'2026-10-26'});
 });
 test('worker caches a successful check, labels delayed checks and never invents outage rates',async()=>{
