@@ -51,3 +51,14 @@ test('worker caches a successful check, labels delayed checks and never invents 
   assert.equal((await worker.fetch(new Request('https://example.test/api/rates',{method:'POST'}),{},{})).status,405);
  }finally{globalThis.fetch=realFetch;Date.now=realNow}
 });
+test('an unavailable optional platform cache does not break a valid rate response',async()=>{
+ const realFetch=globalThis.fetch,realNow=Date.now,descriptor=Object.getOwnPropertyDescriptor(globalThis,'caches');
+ const source=fixtures();Date.now=()=>now;
+ globalThis.fetch=async url=>new Response(String(url).includes('silver')?source.silver:source.gold,{headers:{'Content-Type':'text/html'}});
+ Object.defineProperty(globalThis,'caches',{configurable:true,value:{get default(){throw Error('Default cache forbidden')},open:async()=>{throw Error('Cache unavailable')}}});
+ try{
+  const {default:worker}=await import('../dist/server/index.js?cache-disabled-test');
+  const response=await worker.fetch(new Request('https://example.test/api/rates'),{},{});
+  assert.equal(response.status,200);assert.equal((await response.json()).status,'current');
+ }finally{globalThis.fetch=realFetch;Date.now=realNow;if(descriptor)Object.defineProperty(globalThis,'caches',descriptor);else delete globalThis.caches}
+});
