@@ -1,13 +1,18 @@
-# Shubham Jewellers — interactive boutique demo
+# Shubham Jewellers & Pearls — interactive boutique demo
 
-Original peacock-green, ivory and antique-gold design for **Shubham Jewellers, Tarnaka**.
+Original ivory, navy and antique-gold design with peacock-green campaign imagery for
+**Shubham Jewellers & Pearls, Tarnaka** and the owner's supplied SJ badge.
 Repository name is `Shubman-Jewellers`; the customer confirmed the shop's actual spelling
-as **Shubham Jewellers** from its Maps listing.
+as **Shubham Jewellers & Pearls** from the supplied Instagram branding.
 
 ## Run
 
-`npm start` serves `dist/` at http://localhost:4174. `npm run check` checks JavaScript syntax.
-No production server, dependency install or build is needed. Publish only `dist`.
+`npm start` builds and serves the Worker at http://localhost:4174. No dependencies are needed.
+Edit `public/` for the frontend and `worker/` for the rate endpoint. `npm run build`
+embeds assets and emits `dist/server/index.js` plus `dist/.openai/hosting.json`.
+`npm run check` checks JavaScript syntax; `npm test` tests parsing and outage/cache behavior
+after a build. In environments requiring HTTP_PROXY/HTTPS_PROXY, preview with
+`node --use-env-proxy scripts/preview.mjs` (Node 24).
 
 ## Included
 
@@ -19,6 +24,7 @@ No production server, dependency install or build is needed. Publish only `dist`
 - Browser-local favourites and unique-design bag, item removal and enquiry summaries.
 - Gifting catalogue, budget discovery and personalised gift-card preview.
 - Boutique information, Google Maps link and verified shop phone.
+- Header rate strip and detail dialog for automatic Hyderabad 22K, 18K and silver references.
 - Appointment preview, custom-design brief and local reference-image preview.
 - Indicative exchange calculator using a user-entered rate (never a claimed live rate).
 - Care and size guides, privacy/data-clear control, responsive navigation and dialogs.
@@ -28,25 +34,49 @@ No production server, dependency install or build is needed. Publish only `dist`
 There is **no stock tracking or stock count**. The owner will provide actual jewellery.
 Five illustrative, generated designs and prices demonstrate the layout and interactions;
 none are represented as existing shop inventory or confirmed specifications.
-All images are original AI-generated design imagery, not photographs of shop stock.
+Campaign/product images are original AI-generated design imagery, not shop stock photos.
+The SJ badge comes from the owner's supplied screenshot and is framed using CSS.
 
 No actual order, enquiry, appointment or gift card is issued by these forms. No payment,
-login, OTP, admin authentication, database, live metal rate, shipping promise or gift-card
+login, OTP, admin authentication, database, shipping promise or gift-card
 redemption has been connected. Ring-size selection is a demonstration UI and not an
 order specification. The store's real terms must be provided before enabling sales.
 Virtual try-on, customer order tracking and savings-plan enrolment are not implemented.
 Do not introduce simulated success for external actions. Demo boundaries are visible
 in the relevant forms and the site footer.
 
-Confirmed contact: +91 94403 46673. Address: 12-5-3/10/3 Kothari Chambers,
-Lalapet Main Road, Tarnaka, Hyderabad, Telangana 500017. Call to confirm hours.
+Confirmed contact: +91 99599 35547 (call and WhatsApp). Address: Opposite St. Ann’s
+High School Bus Stop, Tarnaka Main Road, Tarnaka, Hyderabad 500017. Since 2001.
+Call to confirm hours.
+
+## Automatic market references
+
+`GET /api/rates` checks BankBazaar's public Hyderabad gold and silver pages:
+https://www.bankbazaar.com/gold-rate-hyderabad.html and
+https://www.bankbazaar.com/silver-rate-hyderabad.html.
+The server validates city, source dates, Today column, one-gram units and larger-weight
+cross-checks. It takes 22K and 18K directly from their tables; it does not derive purity
+prices or use the shop's dated social post. Silver is not a 925-jewellery price.
+
+Successful results are cached for five minutes in memory and, when available, the Worker
+Cache API. Active browsers check every five minutes and when returning to an older tab.
+There is no scheduled background task. Refresh frequency depends on the publisher's
+updates; this is a market reference, not an instantaneous bullion feed or shop quotation.
+
+The UI shows gold/silver publication dates and the last successful check in IST.
+Older publication dates are marked. During source failure a previously checked result
+may be shown with a delayed warning for at most 24 hours; otherwise the endpoint returns
+503 and the UI says unavailable. Missing, invalid or changed source markup never falls
+back to hardcoded rates. Source layout changes may require updating the parser.
+Sample jewellery prices remain illustrative and are not recomputed using these rates.
 
 ## Assets and hosting
 
-`dist/assets/*.webp` are original generated assets compressed for web delivery.
+`public/assets/*.webp` are original generated assets compressed for web delivery.
 Typography: Cormorant Garamond and Manrope from Google Fonts.
 `.openai/hosting.json` identifies this demo's separate owner-private Sites preview.
 The LKJ website and backend are independent and unchanged.
+Deploy the contents of `dist/` as a Worker artifact; preserve the existing project ID.
 
 ## Verification
 

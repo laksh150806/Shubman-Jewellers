@@ -1,1 +1,12 @@
-{"name":"shubham-jewellers","version":"1.0.0","private":true,"type":"module","scripts":{"check":"node --check dist/app.js","start":"python3 -m http.server 4174 --directory dist"}}
+{
+  "name": "shubham-jewellers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check public/app.js && node --check public/rates.js && node --check worker/rate-parser.js && node --check worker/server.js",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/preview.mjs",
+    "test": "node --test tests/*.test.js"
+  }
+}
