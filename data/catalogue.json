@@ -1,0 +1,102 @@
+[
+  {
+    "id": "padma",
+    "name": "Padma Temple Necklace",
+    "cat": "Necklaces",
+    "img": "hero",
+    "purity": "22K Gold",
+    "weight": 28.4,
+    "price": 248500,
+    "occasion": "Wedding",
+    "collection": "Heirloom",
+    "desc": "A celebration of traditional temple motifs, pearl-like drops and rich gold textures. An imagined heirloom for a beautiful new beginning.",
+    "material": "Gold",
+    "fulfilmentSource": "hyderabad",
+    "images": [
+      {
+        "src": "assets/hero.webp",
+        "alt": "Padma Temple Necklace"
+      }
+    ]
+  },
+  {
+    "id": "tara",
+    "name": "Tara Ruby Jhumkas",
+    "cat": "Earrings",
+    "img": "earrings",
+    "purity": "22K Gold",
+    "weight": 8.2,
+    "price": 72400,
+    "occasion": "Celebration",
+    "collection": "Heirloom",
+    "desc": "Intricate floral detailing meets a delicate fringe of pearls. A statement silhouette inspired by the warmth of celebration.",
+    "material": "Gold",
+    "fulfilmentSource": "hyderabad",
+    "images": [
+      {
+        "src": "assets/earrings.webp",
+        "alt": "Tara Ruby Jhumkas"
+      }
+    ]
+  },
+  {
+    "id": "meera",
+    "name": "Meera Emerald Halo Ring",
+    "cat": "Rings",
+    "img": "ring",
+    "purity": "18K Gold",
+    "weight": 3.4,
+    "price": 38600,
+    "occasion": "Everyday",
+    "collection": "Everyday",
+    "desc": "An emerald-green centre framed by a quiet halo of sparkle. Expressive, graceful and made for the moments in between.",
+    "material": "Gold",
+    "fulfilmentSource": "bombay",
+    "images": [
+      {
+        "src": "assets/ring.webp",
+        "alt": "Meera Emerald Halo Ring"
+      }
+    ]
+  },
+  {
+    "id": "gul",
+    "name": "Gul Floral Gold Bangles",
+    "cat": "Bangles",
+    "img": "bangles",
+    "purity": "22K Gold",
+    "weight": 17.6,
+    "price": 158900,
+    "occasion": "Celebration",
+    "collection": "Heirloom",
+    "desc": "A pair of sculpted gold bangles with floral engraving and ruby-inspired details. Traditional artistry in a beautifully balanced form.",
+    "material": "Gold",
+    "fulfilmentSource": "hyderabad",
+    "images": [
+      {
+        "src": "assets/bangles.webp",
+        "alt": "Gul Floral Gold Bangles"
+      }
+    ]
+  },
+  {
+    "id": "vanya",
+    "name": "Vanya Bridal Necklace",
+    "cat": "Necklaces",
+    "img": "bridal",
+    "purity": "22K Gold",
+    "weight": 36.5,
+    "price": 325000,
+    "occasion": "Wedding",
+    "collection": "Wedding",
+    "desc": "A rich temple-inspired silhouette that sits beautifully against silk. An editorial interpretation of jewellery for your forever.",
+    "material": "Gold",
+    "fulfilmentSource": "bombay",
+    "images": [
+      {
+        "src": "assets/bridal.webp",
+        "alt": "Vanya Bridal Necklace"
+      }
+    ]
+  }
+]

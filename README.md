@@ -19,9 +19,14 @@ after a build. In environments requiring HTTP_PROXY/HTTPS_PROXY, preview with
 - Responsive editorial homepage, original campaign images, manually controlled hero.
 - Four category routes; collection routes; searchable catalogue with budget, purity and
   occasion filters and price/name sorting. Filters apply to the sample products only.
-- Product pages, full image and detail magnification, photo zoom, illustrative specs,
-  pricing explanation, ring-size selection UI, delivery-enquiry guidance.
-- Browser-local favourites and unique-design bag, item removal and enquiry summaries.
+- Product pages, image gallery and detail magnification, photo zoom, illustrative specs,
+  pricing explanation and per-design delivery estimates.
+- Browser-local favourites and unique-design bag, item removal and direct checkout preview.
+- Gold, Silver, Diamonds, Lab-Grown Diamonds and Pearls browse routes, with no fabricated
+  listings in empty sections; delivery-window filters alongside categories and occasions.
+- Floating WhatsApp contact and a product-specific WhatsApp enquiry link.
+- Address-entry and review flow, individual/combined delivery estimates, 10 g shipping
+  threshold and a clearly disabled full-payment control until real commerce is connected.
 - Gifting catalogue, budget discovery and personalised gift-card preview.
 - Boutique information, Google Maps link and verified shop phone.
 - Header rate strip and detail dialog for automatic Hyderabad 22K, 18K and silver references.
@@ -39,8 +44,8 @@ The SJ badge comes from the owner's supplied screenshot and is framed using CSS.
 
 No actual order, enquiry, appointment or gift card is issued by these forms. No payment,
 login, OTP, admin authentication, database, shipping promise or gift-card
-redemption has been connected. Ring-size selection is a demonstration UI and not an
-order specification. The store's real terms must be provided before enabling sales.
+redemption has been connected. Size/length/gram variants and the admin uploader are
+deferred to a later modification. The store's real terms must be provided before enabling sales.
 Virtual try-on, customer order tracking and savings-plan enrolment are not implemented.
 Do not introduce simulated success for external actions. Demo boundaries are visible
 in the relevant forms and the site footer.
@@ -48,6 +53,20 @@ in the relevant forms and the site footer.
 Confirmed contact: +91 99599 35547 (call and WhatsApp). Address: Opposite St. Ann’s
 High School Bus Stop, Tarnaka Main Road, Tarnaka, Hyderabad 500017. Since 2001.
 Call to confirm hours.
+
+## Catalogue and delivery configuration
+
+`data/catalogue.json` retains the five existing illustrative designs and their internal
+`fulfilmentSource` assignments (`hyderabad` or `bombay`). They demonstrate delivery logic,
+not actual stock availability. `worker/catalogue.js` produces the public catalogue without
+source labels. The frontend consumes `GET /api/catalogue`; there is no public editing API.
+
+Store pieces show 3–5 days within Hyderabad; sourced pieces show 10–15 days. A mixed bag
+uses its longest estimate for one shipment. Store-piece estimates outside Hyderabad
+remain unavailable. Address entry is a preview, not a live courier serviceability check.
+Free shipping applies at a combined 10 g; a lower-weight shipping fee is intentionally
+unset. Address data remains in tab memory, never in localStorage or a submitted request.
+See `docs/REQUIREMENTS.md` for the agreed buying flow and required live-commerce setup.
 
 ## Automatic market references
 

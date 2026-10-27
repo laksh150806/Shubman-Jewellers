@@ -17,4 +17,14 @@
 - Rates are automatic Hyderabad market references from Groww, not shop prices.
   Preserve source dates, IST checked time, outage labels and the five-minute cache.
 - Edit public/ and worker/, then npm run build; dist/ is the generated Worker artifact.
+- Latest agreed buying flow: direct checkout with full online payment; do not reuse
+  LKJ's quotation approval, advance percentage or payment-on-delivery workflow.
+- Internal per-jewel fulfilmentSource is hyderabad or bombay. Customers see only an
+  estimate: 3–5 days for Hyderabad deliveries of store pieces, 10–15 for sourced pieces.
+  Never expose the sourcing label as a customer category or introduce quantity counts.
+- Admin authentication/upload controls are deferred until the shop admin email is supplied.
+  Size, finger, length and gram variants are explicitly deferred to a later modification.
+- Shipping is free from 10 g total order weight. Below 10 g a fee applies, but no fee
+  has been supplied. Do not invent fees, tax treatment, payable totals or payment success.
+- Read docs/REQUIREMENTS.md for the uncle's agreed requirements and pending setup.
 - Publish previews privately through the stored Sites identity unless instructed otherwise.
