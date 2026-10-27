@@ -37,7 +37,7 @@ test('worker caches a successful check, labels delayed checks and never invents 
  const realFetch=globalThis.fetch,realNow=Date.now;let clock=now,calls=0,fail=false;
  const source=fixtures();
  Date.now=()=>clock;
- globalThis.fetch=async url=>{calls++;if(fail)throw Error('Source offline');return new Response(String(url).includes('silver')?source.silver:source.gold,{headers:{'Content-Type':'text/html'}})};
+ globalThis.fetch=async (url,options)=>{assert.equal(options.redirect,'manual');calls++;if(fail)throw Error('Source offline');return new Response(String(url).includes('silver')?source.silver:source.gold,{headers:{'Content-Type':'text/html'}})};
  try{
   const {default:worker}=await import('../dist/server/index.js?cache-test');
   const request=()=>worker.fetch(new Request('https://example.test/api/rates'),{},{});
