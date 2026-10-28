@@ -65,3 +65,14 @@ Order history/tracking screens are built, but orders can only be populated by th
 trusted payment integration. Browser clients cannot forge orders or paid status.
 Shop policy text and sub-10g delivery fees are editable by admins. Unknown terms are
 labelled as unconfirmed, not fabricated. Gift cards still provide visual previews only.
+
+## Instagram and sizing help — 28 October 2026
+
+The latest uncle voice note requests the shop Instagram page on the website. Home and
+footer now link to https://www.instagram.com/shubhamjewellersandpearls/. This opens the
+real profile; no copied feed, invented posts or automatic messaging is used.
+Sizing help now covers ring diameter/circumference, traditional inch-and-anna bangle
+labels, chain length conversions and the meaning of a standard option. Measurements
+are guidance; actual product sizes remain shop supplied. Payments and stock are deferred.
+Public customer review hosting is https://shubham-jewellers-tarnaka.onrender.com,
+auto-deployed from GitHub main. The older Sites preview retains its existing audience.
