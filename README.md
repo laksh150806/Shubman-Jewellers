@@ -17,8 +17,8 @@ after a build. In environments requiring HTTP_PROXY/HTTPS_PROXY, preview with
 ## Included
 
 - Responsive editorial homepage, original campaign images, manually controlled hero.
-- Four category routes; collection routes; searchable catalogue with budget, purity and
-  occasion filters and price/name sorting. Filters apply to the sample products only.
+- Editable category routes; collection routes; searchable catalogue with budget, purity and
+  occasion filters and price/name sorting. Filters apply to published designs, or the illustrative catalogue before uploads.
 - Product pages, image gallery and detail magnification, photo zoom, illustrative specs,
   pricing explanation and per-design delivery estimates.
 - Browser-local favourites and unique-design bag, item removal and direct checkout preview.
@@ -30,7 +30,7 @@ after a build. In environments requiring HTTP_PROXY/HTTPS_PROXY, preview with
 - Gifting catalogue, budget discovery and personalised gift-card preview.
 - Boutique information, Google Maps link and verified shop phone.
 - Header rate strip and detail dialog for automatic Hyderabad 22K, 18K and silver references.
-- Appointment preview, custom-design brief and local reference-image preview.
+- Signed-in appointment requests, custom-design briefs and local reference-image preview.
 - Indicative exchange calculator using a user-entered rate (never a claimed live rate).
 - Care and size guides, privacy/data-clear control, responsive navigation and dialogs.
 
@@ -42,13 +42,15 @@ none are represented as existing shop inventory or confirmed specifications.
 Campaign/product images are original AI-generated design imagery, not shop stock photos.
 The SJ badge comes from the owner's supplied screenshot and is framed using CSS.
 
-No actual order, enquiry, appointment or gift card is issued by these forms. No payment,
-login, OTP, admin authentication, database, shipping promise or gift-card
-redemption has been connected. Size/length/gram variants and the admin uploader are
-deferred to a later modification. The store's real terms must be provided before enabling sales.
-Virtual try-on, customer order tracking and savings-plan enrolment are not implemented.
-Do not introduce simulated success for external actions. Demo boundaries are visible
-in the relevant forms and the site footer.
+The site now connects to Shubham's isolated Supabase project for verified admin access,
+product/category management, public catalogue projection, photo storage, customer profiles,
+appointments and order-history screens. Brevo SMTP and OTP email templates are still
+awaiting shop setup, so real email delivery has not been verified. No fake login is used.
+
+No actual orders or payments are accepted yet. Payment integration/webhooks, final shop
+policies and real jewellery must be ready first. Gift cards remain non-redeemable previews.
+Virtual try-on, savings-plan enrolment and automated email notifications are not built.
+See backend/README.md for the exact activation checklist and security verification.
 
 Confirmed contact: +91 99599 35547 (call and WhatsApp). Address: Opposite St. Ann’s
 High School Bus Stop, Tarnaka Main Road, Tarnaka, Hyderabad 500017. Since 2001.
@@ -65,7 +67,7 @@ Store pieces show 3–5 days within Hyderabad; sourced pieces show 10–15 days.
 uses its longest estimate for one shipment. Store-piece estimates outside Hyderabad
 remain unavailable. Address entry is a preview, not a live courier serviceability check.
 Free shipping applies at a combined 10 g; a lower-weight shipping fee is intentionally
-unset. Address data remains in tab memory, never in localStorage or a submitted request.
+unset. Checkout address data stays in tab memory. Customers can explicitly save an address in their authenticated account.
 See `docs/REQUIREMENTS.md` for the agreed buying flow and required live-commerce setup.
 
 ## Automatic market references
@@ -93,7 +95,7 @@ Sample jewellery prices remain illustrative and are not recomputed using these r
 
 `public/assets/*.webp` are original generated assets compressed for web delivery.
 Typography: Cormorant Garamond and Manrope from Google Fonts.
-`.openai/hosting.json` identifies this demo's separate owner-private Sites preview.
+`.openai/hosting.json` identifies this demo's separate Sites preview shared with the owner and uncle reviewer.
 The LKJ website and backend are independent and unchanged.
 Deploy the contents of `dist/` as a Worker artifact; preserve the existing project ID.
 

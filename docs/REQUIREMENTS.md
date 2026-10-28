@@ -27,15 +27,14 @@ The user's later written clarification takes precedence over uncertain audio wor
 
 ## Deferred or required before live commerce
 
-Admin login, protected category/occasion/product editing and photo uploads are deferred
-until the official admin identity and backend are connected. No fake admin mode is exposed.
-`data/catalogue.json` currently demonstrates the internal schema; the Worker exposes only
-an explicit public projection through GET /api/catalogue, without fulfilmentSource.
-
-Catalogue size/finger/length/gram variants remain deferred. Personal bespoke jewellery
-customisation is now a separate design studio, not a catalogue variant selector.
-The old nonfunctional ring-size selector has been removed to avoid losing a selection
-at checkout. The informational size guide remains.
+Admin login UI, protected category/occasion/product editing and photo uploads are built.
+Both approved admins are in the private allowlist. Brevo delivery and token email templates
+must be completed before real email sign-in can be verified. No fake login is exposed.
+Published real designs are read from the sanitized Supabase storefront projection;
+when no real designs exist, the five explicitly labelled sample designs remain for review.
+Catalogue options now support shop-entered size/length labels, exact weights and individual
+price components, with the selected option preserved in the bag. The personal design
+studio is a separate bespoke enquiry flow. There are no inventory quantity counters.
 
 The new checkout demonstrates address entry and review locally, with a disabled payment
 control and no order submission. Actual catalogue, taxes/final prices, sub-10g shipping
@@ -55,3 +54,14 @@ Review opens a user-controlled WhatsApp text draft to +91 99599 35547. No messag
 automatically sent. Photos remain local and must be attached in WhatsApp separately.
 The shop must confirm feasibility, price and timing. No custom order or payment is taken.
 Design data is held in tab memory, not localStorage or a backend.
+
+## Management and accounts
+
+The account page stores preferred name and optional saved address in the user's own
+profile. Favourites sync for signed-in users with a saved profile. Checkout addresses
+remain in tab memory unless explicitly saved through the account page. Store/video
+appointment requests are stored and admins can update their status and customer notes.
+Order history/tracking screens are built, but orders can only be populated by the future
+trusted payment integration. Browser clients cannot forge orders or paid status.
+Shop policy text and sub-10g delivery fees are editable by admins. Unknown terms are
+labelled as unconfirmed, not fabricated. Gift cards still provide visual previews only.

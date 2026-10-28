@@ -22,9 +22,11 @@
 - Internal per-jewel fulfilmentSource is hyderabad or bombay. Customers see only an
   estimate: 3–5 days for Hyderabad deliveries of store pieces, 10–15 for sourced pieces.
   Never expose the sourcing label as a customer category or introduce quantity counts.
-- Admin authentication/upload controls are deferred until the shop admin email is supplied.
-  Catalogue size, finger, length and gram variants remain deferred. The bespoke design
-  studio collects optional sizing/weight preferences for a WhatsApp consultation only.
+- The two approved admin emails are lakshnagori1508@gmail.com and jinderkothari@gmail.com.
+  Shubham's backend is dnhwtmhqqgnaxuaxwnux. Admin CRUD uses Supabase RLS, not client roles.
+  Email OTP UI is implemented; Brevo SMTP and email token templates still need activation.
+  Product options carry exact option IDs, weight and shop-entered price into the bag.
+  Bespoke design requests remain a separate WhatsApp consultation.
 - Shipping is free from 10 g total order weight. Below 10 g a fee applies, but no fee
   has been supplied. Do not invent fees, tax treatment, payable totals or payment success.
 - Read docs/REQUIREMENTS.md for the uncle's agreed requirements and pending setup.
