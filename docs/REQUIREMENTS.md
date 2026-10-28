@@ -1,3 +1,18 @@
+# Latest decision — 28 October 2026, WhatsApp screenshots
+
+This supersedes earlier direct-payment and priced-option requirements below.
+- Catalogue shows measurements, not jewellery prices. Customers request price and availability on WhatsApp.
+- Admin options accept net metal weight (g), gross weight including stones (g), and stone carats (ct).
+- Net weight is required for a published option. Unknown gross weight/carats stay blank; zero carats means no stones. Net weight cannot exceed supplied gross weight.
+- No metal-rate, making-charge, stone-cost or tax fields are required for uploading jewellery.
+- Public database projection and sample API omit product prices/breakdowns. Older private data is not destroyed.
+- WhatsApp draft includes design name/ID/link, chosen option and supplied measurements. Sending remains the customer's action.
+- Bag is now an enquiry shortlist. Old checkout links show the shortlist without address forms or payment.
+- Price filters/sorting and budget-shopping links are removed. Header market references remain clearly labelled, not product quotations.
+- Uncle will supply real photos and measurements for the owner to upload; no real stock is added during this change.
+
+## Earlier decisions (historical; overridden where conflicting)
+
 # Agreed shop requirements
 
 Confirmed through the owner's screenshots, voice note and subsequent corrections.

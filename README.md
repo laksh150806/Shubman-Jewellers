@@ -1,3 +1,14 @@
+# Current customer flow
+
+Shubham is now a weight-only WhatsApp enquiry catalogue. Product cards/detail pages and
+public API contain no jewellery prices. Admins enter net/gross grams and stone carats;
+size options retain their individual measurements. The shortlist opens per-design WhatsApp
+drafts for price/availability discussions. Online checkout and payments are removed.
+Live review: https://shubham-jewellers-tarnaka.onrender.com
+
+The original build notes below describe earlier functionality; docs/REQUIREMENTS.md has
+the latest agreed decisions. backend/whatsapp-catalogue.sql records the applied change.
+
 # Shubham Jewellers & Pearls — interactive boutique demo
 
 Original ivory, navy and antique-gold design with peacock-green campaign imagery for

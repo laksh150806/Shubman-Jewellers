@@ -6,6 +6,7 @@ import {deliveryText,shippingFor,combinedDelivery} from '../public/order-rules.j
 
 const rows=JSON.parse(await readFile(new URL('../data/catalogue.json',import.meta.url)));
 const products=customerCatalogue(rows);
+test('public sample catalogue contains no product price or fabricated gross/carats',()=>{for(const p of products){assert.equal('price' in p,false);assert.equal(p.grossWeight,null);assert.equal(p.stoneCarats,null)}});
 const local=products.find(p=>p.delivery.hyderabadOnly),sourced=products.find(p=>!p.delivery.hyderabadOnly);
 test('customer catalogue never reveals source assignments or internal labels',()=>{
  assert.equal(JSON.stringify(products).includes('bombay'),false);

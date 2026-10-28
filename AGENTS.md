@@ -17,15 +17,16 @@
 - Rates are automatic Hyderabad market references from Groww, not shop prices.
   Preserve source dates, IST checked time, outage labels and the five-minute cache.
 - Edit public/ and worker/, then npm run build; dist/ is the generated Worker artifact.
-- Latest agreed buying flow: direct checkout with full online payment; do not reuse
-  LKJ's quotation approval, advance percentage or payment-on-delivery workflow.
+- Latest agreed flow (28 October): weight-only catalogue with WhatsApp price enquiries.
+  No product prices, Buy now, checkout or website payments. Gross grams, net metal grams
+  and stone carats are distinct measurements; never invent missing values.
 - Internal per-jewel fulfilmentSource is hyderabad or bombay. Customers see only an
   estimate: 3–5 days for Hyderabad deliveries of store pieces, 10–15 for sourced pieces.
   Never expose the sourcing label as a customer category or introduce quantity counts.
 - The two approved admin emails are lakshnagori1508@gmail.com and jinderkothari@gmail.com.
   Shubham's backend is dnhwtmhqqgnaxuaxwnux. Admin CRUD uses Supabase RLS, not client roles.
-  Email OTP UI is implemented; Brevo SMTP and email token templates still need activation.
-  Product options carry exact option IDs, weight and shop-entered price into the bag.
+  Email OTP and Brevo SMTP have been configured and owner sign-in verified.
+  Product options carry exact IDs and measurements into the enquiry shortlist.
   Bespoke design requests remain a separate WhatsApp consultation.
 - Shipping is free from 10 g total order weight. Below 10 g a fee applies, but no fee
   has been supplied. Do not invent fees, tax treatment, payable totals or payment success.
