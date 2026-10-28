@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check public/app.js && node --check public/rates.js && node --check worker/rate-parser.js && node --check worker/server.js && node --check public/commerce.js && node --check public/order-rules.js && node --check worker/catalogue.js",
+    "check": "node --check public/custom-design.js && node --check public/app.js && node --check public/rates.js && node --check worker/rate-parser.js && node --check worker/server.js && node --check public/commerce.js && node --check public/order-rules.js && node --check worker/catalogue.js",
     "build": "node scripts/build.mjs",
     "start": "npm run build && node scripts/preview.mjs",
     "test": "node --test tests/*.test.js"

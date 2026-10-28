@@ -32,7 +32,8 @@ until the official admin identity and backend are connected. No fake admin mode 
 `data/catalogue.json` currently demonstrates the internal schema; the Worker exposes only
 an explicit public projection through GET /api/catalogue, without fulfilmentSource.
 
-Customer size/finger/length/gram choices are deferred by the user's latest instruction.
+Catalogue size/finger/length/gram variants remain deferred. Personal bespoke jewellery
+customisation is now a separate design studio, not a catalogue variant selector.
 The old nonfunctional ring-size selector has been removed to avoid losing a selection
 at checkout. The informational size guide remains.
 
@@ -40,3 +41,17 @@ The new checkout demonstrates address entry and review locally, with a disabled 
 control and no order submission. Actual catalogue, taxes/final prices, sub-10g shipping
 fees, authenticated order storage and the shop's payment gateway are needed before launch.
 Do not import LKJ's return policy or Supabase database. Shubham's terms are still needed.
+
+## Personal jewellery design studio
+
+The user clarified that customization means personal bespoke jewellery, not website
+redesign or only product variants. The studio at #/customize collects piece type, metal,
+style, stone preference, optional wording/engraving, measurements, preferred approximate
+weight, budget, occasion, notes and up to three local reference photos. All choices are
+requests, not guaranteed production specifications. Its original schematic preview only
+reflects piece type, tone and limited engraving, not a final product render.
+
+Review opens a user-controlled WhatsApp text draft to +91 99599 35547. No message is
+automatically sent. Photos remain local and must be attached in WhatsApp separately.
+The shop must confirm feasibility, price and timing. No custom order or payment is taken.
+Design data is held in tab memory, not localStorage or a backend.

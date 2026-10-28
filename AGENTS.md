@@ -23,8 +23,10 @@
   estimate: 3–5 days for Hyderabad deliveries of store pieces, 10–15 for sourced pieces.
   Never expose the sourcing label as a customer category or introduce quantity counts.
 - Admin authentication/upload controls are deferred until the shop admin email is supplied.
-  Size, finger, length and gram variants are explicitly deferred to a later modification.
+  Catalogue size, finger, length and gram variants remain deferred. The bespoke design
+  studio collects optional sizing/weight preferences for a WhatsApp consultation only.
 - Shipping is free from 10 g total order weight. Below 10 g a fee applies, but no fee
   has been supplied. Do not invent fees, tax treatment, payable totals or payment success.
 - Read docs/REQUIREMENTS.md for the uncle's agreed requirements and pending setup.
-- Publish previews privately through the stored Sites identity unless instructed otherwise.
+- Preserve the current Sites audience: owner and uncle reviewer jinderkothari@gmail.com.
+  Use save_site_version then deploy_site_version; do not reset this shared site to private.
