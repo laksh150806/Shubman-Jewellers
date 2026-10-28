@@ -76,3 +76,16 @@ labels, chain length conversions and the meaning of a standard option. Measureme
 are guidance; actual product sizes remain shop supplied. Payments and stock are deferred.
 Public customer review hosting is https://shubham-jewellers-tarnaka.onrender.com,
 auto-deployed from GitHub main. The older Sites preview retains its existing audience.
+
+## Admin jewellery editor — 28 October 2026
+
+The editor explains category, occasion, collection and standard sizing with examples.
+Photos can be promoted to main, moved earlier/later and removed from the listing.
+Each option shows metal, making, stone/component, tax and total amounts using the same
+price calculation as the existing editor. Listing preview includes selectable photos,
+options and delivery estimates, without exposing internal source groups to customers.
+Review & publish requires a final Confirm & publish action; opening a preview makes no
+product write. Draft saving explicitly keeps/removes the design from public browsing.
+Photo uploads must finish before preview/save. Existing Supabase authorization remains
+unchanged. Drafts still require valid names, purity and complete priced options; they
+can be saved without photos. No real products were added during development tests.
