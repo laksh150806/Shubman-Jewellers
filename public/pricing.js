@@ -15,9 +15,9 @@ export function calculatePrice(product,feed,now=Date.now()) {
  if(age>86400000||age< -60000)return {available:false,reason:'The metal rate is out of date. Please check again shortly.'};
  const current=feed.status==='current'&&age<=900000&&date===new Date(now+19800000).toISOString().slice(0,10);
  const derived=m.stoneCarats==null&&m.grossWeight!=null;
- const carats=m.stoneCarats??(derived?Math.round((m.grossWeight-m.netWeight)*5000)/1000:null);
- // Supplied carats take precedence; never treat missing measurements as zero.
- const metal=round(m.netWeight*rate),wastage=round(metal*WASTAGE_PERCENT/100),stones=carats==null?null:round(carats*STONE_RATE);
+ const carats=m.stoneCarats??(derived?Math.round((m.grossWeight-m.netWeight)*5000)/1000:0);
+ // Supplied carats take precedence; unspecified stones are treated as zero by shop policy.
+ const metal=round(m.netWeight*rate),wastage=round(metal*WASTAGE_PERCENT/100),stones=round(carats*STONE_RATE);
  const subtotal=round(metal+wastage+(stones??0)),gst=round(subtotal*GST_PERCENT/100),total=round(subtotal+gst);
- return {available:true,current,complete:stones!=null,key,rate,date,checkedAt:feed.checkedAt,...m,carats,derived,metal,wastage,stones,making:0,subtotal,gst,total};
+ return {available:true,current,complete:true,key,rate,date,checkedAt:feed.checkedAt,...m,carats,derived,metal,wastage,stones,making:0,subtotal,gst,total};
 }
