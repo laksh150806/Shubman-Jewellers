@@ -1,3 +1,7 @@
+# Automatic photo measurements
+
+Jewellery uploads now read printed net/gross weights in the browser and fill empty fields for the selected size option. Existing photos can be scanned with **Read weights**; use the separate close-up input for tiny tags without adding the tag photo to the gallery. Check suggestions before saving. Manual values are preserved; unclear or conflicting text stays unfilled. OCR is local, using the pinned self-hosted assets documented in `public/vendor/ocr/README.md`.
+
 # Current decision — 30 October 2026
 
 The owner now requests customer-visible jewellery prices, superseding the weight-only rule below.

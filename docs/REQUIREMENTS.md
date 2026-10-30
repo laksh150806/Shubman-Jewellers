@@ -1,3 +1,11 @@
+# Photo weight autofill — 30 October 2026
+
+- New jewellery photo uploads automatically run local browser OCR. Existing gallery photos have a Read weights action; a separate close-up input reads tags without publishing that image.
+- Only labelled net/gross weights and explicit stone units are parsed. Stone grams convert to carats; missing stone units remain unknown, allowing gross/net derivation in pricing. Net stays required; gross and carats stay optional.
+- The selected variant receives only empty-field suggestions. Existing values are preserved, conflicting photo readings are left for review, and no design is saved or published automatically. Review detected values before the existing save/publish flow.
+- Tesseract assets are version-pinned and self-hosted, loaded only when scanning. Photos are not sent to an external OCR provider. Small, obscured or angled labels may require a clearer close-up or manual entry.
+- Reading can be cancelled; navigation cancels the worker. Upload/reading must finish before saving. No database schema or authentication changes.
+
 # Current decision — 30 October 2026
 
 The owner now requests customer-visible jewellery prices, superseding the weight-only rule below.

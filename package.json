@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check public/shop-api.js && node --check public/management.js && node --check public/product-options.js && node --check public/custom-design.js && node --check public/app.js && node --check public/rates.js && node --check worker/rate-parser.js && node --check worker/server.js && node --check public/commerce.js && node --check public/order-rules.js && node --check worker/catalogue.js && node --check public/size-guide.js && node --check public/enquiry.js && node --check public/pricing.js && node --check public/price-view.js",
+    "check": "node --check public/shop-api.js && node --check public/management.js && node --check public/product-options.js && node --check public/custom-design.js && node --check public/app.js && node --check public/rates.js && node --check worker/rate-parser.js && node --check worker/server.js && node --check public/commerce.js && node --check public/order-rules.js && node --check worker/catalogue.js && node --check public/size-guide.js && node --check public/enquiry.js && node --check public/pricing.js && node --check public/price-view.js && node --check public/photo-weight-parser.js && node --check public/photo-weights.js && node --check public/photo-weight-editor.js",
     "build": "node scripts/build.mjs",
     "start": "npm run build && node scripts/preview.mjs",
     "test": "node --test tests/*.test.js"

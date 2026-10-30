@@ -35,3 +35,7 @@
 - Read docs/REQUIREMENTS.md for the uncle's agreed requirements and pending setup.
 - Preserve the current Sites audience: owner and uncle reviewer jinderkothari@gmail.com.
   Use save_site_version then deploy_site_version; do not reset this shared site to private.
+
+- Photo uploads auto-read labelled measurements in-browser using self-hosted OCR. Fill only
+  empty fields of the selected option, preserve manual values, and require the normal
+  save/publish review. Never infer weights from jewellery appearance or bare item codes.
