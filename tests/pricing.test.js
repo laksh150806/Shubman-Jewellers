@@ -8,9 +8,9 @@ test('necklace derives carats from gross minus net and includes wastage before G
  const p=calculatePrice(base,feed,now);
  assert.equal(p.carats,103.65);assert.equal(p.stones,46642.5);assert.equal(p.metal,542520);assert.equal(p.wastage,43401.6);assert.equal(p.subtotal,632564.1);assert.equal(p.gst,18976.92);assert.equal(p.total,651541.02);assert.equal(p.complete,true);
 });
-test('optional measurements distinguish incomplete pricing, zero stones and supplied carats',()=>{
+test('optional measurements treat unspecified stones as zero and preserve supplied carats',()=>{
  const missing=calculatePrice({purity:'22K',weight:2,grossWeight:'',stoneCarats:''},feed,now);
- assert.equal(missing.complete,false);assert.equal(missing.stones,null);assert.equal(missing.total,26697.6);
+ assert.equal(missing.complete,true);assert.equal(missing.stones,0);assert.equal(missing.total,26697.6);
  assert.equal(calculatePrice({purity:'22K',weight:2,stoneCarats:0},feed,now).complete,true);
  assert.equal(calculatePrice({...base,stoneCarats:103.65},feed,now).total,651541.02);
  assert.equal(calculatePrice({...base,stoneCarats:2},feed,now).stones,900);
