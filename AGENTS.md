@@ -17,9 +17,11 @@
 - Rates are automatic Hyderabad market references from Groww, not shop prices.
   Preserve source dates, IST checked time, outage labels and the five-minute cache.
 - Edit public/ and worker/, then npm run build; dist/ is the generated Worker artifact.
-- Latest agreed flow (28 October): weight-only catalogue with WhatsApp price enquiries.
-  No product prices, Buy now, checkout or website payments. Gross grams, net metal grams
-  and stone carats are distinct measurements; never invent missing values.
+- Latest agreed flow (30 October): customer-visible price breakdowns using published
+  rates, fixed 8% wastage, zero making, ₹450/ct stones and 3% GST. Net weight required;
+  gross grams and stone carats optional. Derive missing carats from (gross − net) × 5.
+  Missing both optional weights means pending stone charges, never assumed zero.
+  Checkout/payment integration remains a subsequent step. See current REQUIREMENTS.
 - Internal per-jewel fulfilmentSource is hyderabad or bombay. Customers see only an
   estimate: 3–5 days for Hyderabad deliveries of store pieces, 10–15 for sourced pieces.
   Never expose the sourcing label as a customer category or introduce quantity counts.

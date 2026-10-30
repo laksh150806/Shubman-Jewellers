@@ -12,3 +12,20 @@
 @media(max-width:760px){.catalog .product-info h3{font-size:15px;line-height:1.4}.catalog .product-info strong{font-size:12px}}
 
 .instagram-section{margin:35px auto;padding:50px 5%;max-width:1440px;background:#f1ede5;display:flex;align-items:center;gap:36px;border-top:1px solid #d8cbb4;border-bottom:1px solid #d8cbb4}.instagram-section h2{font-size:clamp(32px,4vw,48px);margin:12px 0}.instagram-section p{margin-bottom:14px}.instagram-section>.btn{margin-left:auto;flex-shrink:0}.instagram-mark{font-size:72px;color:#9b7d45}.instagram-section .text-link{overflow-wrap:anywhere}@media(max-width:700px){.instagram-section{margin:24px 0;display:block;padding:32px 24px}.instagram-mark{font-size:44px}.instagram-section>.btn{margin-top:24px}.instagram-section .text-link{font-size:12px}}
+
+/* Transparent jewellery pricing, shared by catalogue, detail and admin preview. */
+.jewel-price{margin:24px 0;border:1px solid #ddd4bf;background:#fffdf8;border-radius:8px;overflow:hidden}
+.price-heading{display:flex;flex-direction:column;gap:5px;padding:14px 0;color:#122951}
+.jewel-price .price-heading{padding:20px;background:#f3efdf}
+.price-heading>span{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.price-heading>strong{font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.price-heading>small{font-size:11px;color:#5b615f}
+.price-breakdown{padding:0 20px}
+.price-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e7e1d4;font-size:13px}
+.price-row>div{min-width:0}.price-row small{display:block;font-size:11px;line-height:1.6;color:#666;margin-top:4px}
+.price-row>strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-notice{font-size:12px;line-height:1.6;color:#77521c;background:#fff5df;padding:12px;border-radius:4px}
+.jewel-price .price-notice{margin:12px 20px}
+.price-source,.price-footnote{font-size:11px!important;line-height:1.6!important;margin:14px 20px!important;color:#626867}
+.fixed-price-rules{background:#f3efdf;padding:18px;margin:18px 0;border-radius:6px;font-size:13px}.fixed-price-rules p{margin:8px 0}
+@media(max-width:480px){.price-breakdown{padding:0 14px}.jewel-price .price-heading{padding:16px}.price-row{font-size:12px;gap:10px}.price-heading>strong{font-size:22px}}

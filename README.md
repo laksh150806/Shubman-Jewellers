@@ -1,3 +1,12 @@
+# Current decision — 30 October 2026
+
+The owner now requests customer-visible jewellery prices, superseding the weight-only rule below.
+- Metal value = required net metal grams × published Hyderabad rate for the matching purity (22K/18K gold; listed silver reference for silver). Preserve source date, IST check time and outage states.
+- Fixed wastage: 8% of metal value. Making: zero. Stones: ₹450/ct. GST: 3% of subtotal including wastage and stones. Round money components to paise before summing.
+- Gross grams and stone carats remain optional. Explicit carats take precedence; otherwise derive (gross − net) × 5. Blank gross AND blank carats means unknown stone charges, not zero; show the known amount with pending wording. Explicit zero or equal gross/net means no stone charge.
+- Catalogue, product details, shortlist and admin preview share the calculation. Delivery is separate; this release does not activate checkout or payment. Hyderabad pieces are in stock per owner; direct ordering is a subsequent integration.
+- Existing necklace a284eae8-b25e-417d-b11f-40ae35c5acce had 20.730 grams entered in the carats field. Corrected to 103.650 ct using the supplied tag screenshot (gross 65.940 g, net 45.210 g); no other product measurements changed.
+
 # Current customer flow
 
 Shubham is now a weight-only WhatsApp enquiry catalogue. Product cards/detail pages and
