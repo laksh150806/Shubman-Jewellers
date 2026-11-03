@@ -13,7 +13,7 @@ export function calculatePrice(product,feed,now=Date.now()) {
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return {available:false,reason:'The metal rate source date is unavailable.'};
  const age=now-Date.parse(feed.checkedAt);
  if(age>86400000||age< -60000)return {available:false,reason:'The metal rate is out of date. Please check again shortly.'};
- const today=new Date(now+19800000).toISOString().slice(0,10);const sourceAgeDays=Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(date+'T00:00:00Z'))/86400000);const current=age<=900000&&sourceAgeDays>=0&&sourceAgeDays<=1;
+ const today=new Date(now+19800000).toISOString().slice(0,10);const sourceAgeDays=Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(date+'T00:00:00Z'))/86400000);const current=feed.status!=='check_delayed'&&age<=900000&&sourceAgeDays>=0&&sourceAgeDays<=1;
  const derived=m.stoneCarats==null&&m.grossWeight!=null;
  const carats=m.stoneCarats??(derived?Math.round((m.grossWeight-m.netWeight)*5000)/1000:0);
  // Supplied carats take precedence; unspecified stones are treated as zero by shop policy.
