@@ -24,8 +24,9 @@ test('matching purity rates, invalid inputs and outages',()=>{
  assert.throws(()=>calculatePrice({...base,weight:0},feed,now));
  assert.throws(()=>calculatePrice({...base,grossWeight:20},feed,now));
 });
-test('older and delayed rates never masquerade as current; expired rates unavailable',()=>{
- assert.equal(calculatePrice(base,{...feed,sourceDates:{...feed.sourceDates,gold:'2026-10-29'}},now).current,false);
+test('previous-day published rates are usable after a recent check; delayed and expired rates are not',()=>{
+ assert.equal(calculatePrice(base,{...feed,sourceDates:{...feed.sourceDates,gold:'2026-10-29'}},now).current,true);
+ assert.equal(calculatePrice(base,{...feed,sourceDates:{...feed.sourceDates,gold:'2026-10-28'}},now).current,false);
  assert.equal(calculatePrice(base,{...feed,status:'check_delayed'},now).current,false);
  assert.equal(calculatePrice(base,feed,now+16*60000).current,false);
  assert.equal(calculatePrice(base,feed,now+25*3600000).available,false);
