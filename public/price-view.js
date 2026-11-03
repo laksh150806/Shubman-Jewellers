@@ -6,7 +6,7 @@ const num=n=>Number(n.toFixed(3)).toLocaleString('en-IN',{maximumFractionDigits:
 export function priceContent(product,compact=false){
  let p;try{p=calculatePrice(product,getRateSnapshot())}catch(e){return `<p class="price-notice">${esc(e.message)}</p>`}
  if(!p.available)return `<p class="price-notice">${esc(p.reason)}</p>`;
- const label=!p.current?'Estimate · older rate':product.sample?'Illustrative jewellery total':'Jewellery total';
+ const label=!p.current?'Estimated jewellery total':product.sample?'Illustrative jewellery total':'Jewellery total';
  const head=`<div class="price-heading"><span>${label}</span><strong>${money(p.total)}</strong><small>Includes 8% wastage & 3% GST</small></div>`;
  if(compact)return head;
  const row=(label,formula,value)=>`<div class="price-row"><div>${label}<small>${formula}</small></div><strong>${value}</strong></div>`;
